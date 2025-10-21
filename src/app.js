@@ -1,5 +1,7 @@
 import express from "express"
 import path from "path"
+import apiRoutes from "./apiRoutes.js";
+
 
 const app = express();
 
@@ -15,5 +17,8 @@ app.get("/", (req, res) => {
         success: true
     })
 })
+
+// Routes for everyThing
+app.use("/api", apiRoutes)
 
 export default app;
