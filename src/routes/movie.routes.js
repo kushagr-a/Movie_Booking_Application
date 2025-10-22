@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { createMovie } from '../controllers/movie.controller.js'
+import { createMovie, getMovie } from '../controllers/movie.controller.js'
+import { get } from "mongoose";
 
 const movieRouter = Router();
 
 movieRouter.route("/createMovie").post(createMovie)
-// movieRouter.route("/").post()
-// movieRouter.route("/create").post()
+movieRouter.route("/:id").get(getMovie)
 
 export default movieRouter;
