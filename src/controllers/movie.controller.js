@@ -59,3 +59,20 @@ export const getMovie = async (req, res) => {
         return res.status(500).json(errorResponseBody)
     }
 };
+
+export const deleteMovie = async (req, res) => {
+    try {
+        const response = await Movie.findOne({
+            _id: req.params.movieId
+        })
+        return res.status(200).json({
+            success: true,
+            error: {},
+            message: "Successfully deleted the movie",
+            data: response
+        })
+    } catch (err) {
+        console.log(error);
+        return res.status(500).json(errorResponseBody)
+    }
+}
